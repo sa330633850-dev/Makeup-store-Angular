@@ -1,0 +1,82 @@
+.product-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #f0f0f0;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .product-image-wrapper {
+    position: relative;
+    padding-top: 100%; // שומר על תמונה מרובעת מושלמת (1:1)
+    background: #f9f9f9;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; // מונע מהתמונה להימתח
+    }
+  }
+
+  .product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+
+    .product-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #111;
+      margin: 0 0 8px 0;
+    }
+
+    .product-description {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.4;
+      margin: 0 0 15px 0;
+      flex-grow: 1; // דוחף את המחיר והכפתור תמיד לתחתית הכרטיס
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+
+      .product-price {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #e91e63; // צבע ורוד ביוטי בולט
+      }
+
+      .btn-add-to-cart {
+        background: #000000;
+        color: #fff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #e91e63; // הופך לורוד בריחופט
+        }
+      }
+    }
+  }
+}

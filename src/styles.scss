@@ -1,0 +1,168 @@
+// שימוש באותם משתני צבעים של ה-Navbar לשמירה על אחידות
+$color-primary: #000000;     
+$color-secondary: #ffffff;   
+$color-text-dark: #111111;    
+$color-text-muted: #666666;   
+$color-accent: #ff3366;       
+$color-bg-light: #fafafa;
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 70px); // מותאם בול לגובה ה-navbar שלך (70px)
+  background-color: $color-bg-light;
+  padding: 20px;
+  box-sizing: border-box;
+  direction: rtl; 
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; // אותו פונט מה-Navbar
+}
+
+.login-card {
+  background-color: $color-secondary;
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 460px; 
+  border: 1px solid #e5e5e5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02); // צל סופר עדין
+  text-align: right;
+
+  h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: $color-text-dark;
+    margin: 0 0 8px 0;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: $color-text-muted;
+    margin: 0 0 30px 0;
+  }
+}
+
+// שדות הקלט - קווים חדים ונקיים סטייל מותגי ביוטי
+.form-group {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: $color-text-dark;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 0; // ביטול עיגול פינות בשביל מראה ישר ואלגנטי
+    background-color: $color-secondary;
+    color: $color-text-dark;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+
+    &:focus {
+      border-color: $color-primary; // הופך לשחור מלא בסימון
+      outline: none;
+    }
+
+    &::placeholder {
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+  }
+}
+
+// סידור שדות כפולים בהרשמה (שם פרטי/משפחה וכו')
+.form-row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+
+  .form-group {
+    flex: 1;
+  }
+}
+
+// כפתור שחור דומיננטי
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  background-color: $color-primary;
+  color: $color-secondary;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: 10px;
+
+  &:hover {
+    background-color: #222222;
+  }
+}
+
+// באנרים להודעות שגיאה והצלחה
+.error-banner {
+  background-color: #fff5f5;
+  color: #ff3333;
+  border-right: 4px solid #ff3333; 
+  padding: 12px 15px;
+  font-size: 14px;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+.success-banner {
+  background-color: #f0fbf5;
+  color: #2ecc71;
+  border-right: 4px solid #2ecc71; 
+  padding: 12px 15px;
+  font-size: 14px;
+  margin-bottom: 25px;
+  font-weight: 500;
+}
+
+// תחתית הטופס למעבר דפים
+.login-footer {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: $color-text-muted;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 20px;
+
+  a {
+    color: $color-primary;
+    font-weight: 700;
+    text-decoration: none;
+    margin-right: 5px;
+
+    &:hover {
+      color: $color-accent; // משתמש בוורוד ביוטי בתוך ה-hover של הקישורים
+      text-decoration: underline;
+    }
+  }
+}
+
+// התאמה למובייל
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 15px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

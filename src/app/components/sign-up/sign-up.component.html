@@ -1,0 +1,61 @@
+<div class="login-container">
+    <div class="login-card">
+      <h2>יצירת חשבון חדש</h2>
+      <p class="subtitle">הצטרפי למועדון הלקוחות של SEPHORA STYLE</p>
+  
+      @if (errorMessage) {
+        <div class="error-banner">{{ errorMessage }}</div>
+      }
+      @if (successMessage) {
+        <div class="success-banner">{{ successMessage }}</div>
+      }
+  
+      <form (ngSubmit)="onSignup()">
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">שם פרטי</label>
+            <input type="text" id="firstName" name="firstName" [(ngModel)]="userData.firstName" placeholder="שם פרטי">
+          </div>
+          
+          <div class="form-group">
+            <label for="lastName">שם משפחה</label>
+            <input type="text" id="lastName" name="lastName" [(ngModel)]="userData.lastName" placeholder="שם משפחה">
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label for="username">שם משתמש *</label>
+          <input type="text" id="username" name="username" [(ngModel)]="userData.username" placeholder="בחרי שם משתמש ייחודי" required>
+        </div>
+  
+        <div class="form-group">
+          <label for="email">אימייל *</label>
+          <input type="email" id="email" name="email" [(ngModel)]="userData.email" placeholder="example@email.com" required>
+        </div>
+  
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">טלפון</label>
+            <input type="tel" id="phone" name="phone" [(ngModel)]="userData.phone" placeholder="מספר נייד">
+          </div>
+          
+          <div class="form-group">
+            <label for="address">כתובת</label>
+            <input type="text" id="address" name="address" [(ngModel)]="userData.address" placeholder="עיר, רחוב ומספר">
+          </div>
+        </div>
+  
+        <div class="form-group">
+          <label for="password">סיסמה *</label>
+          <input type="password" id="password" name="password" [(ngModel)]="userData.password" placeholder="בחרי סיסמה מאובטחת" required>
+        </div>
+  
+        <button type="submit" class="btn-submit">הרשמי עכשיו</button>
+      </form>
+  
+      <div class="login-footer">
+        כבר רשומה באתר? <a routerLink="/login">התחברי כאן</a>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,244 @@
+.admin-container {
+  direction: rtl;
+  max-width: 550px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #fdfdfd;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  .admin-header {
+    text-align: center;
+    margin-bottom: 30px;
+
+    h2 {
+      color: #111;
+      margin-bottom: 5px;
+      font-size: 1.6rem;
+    }
+
+    .admin-subtitle {
+      color: #e91e63;
+      font-weight: bold;
+      margin: 0;
+    }
+  }
+
+  // ================= חלק א': עיצוב אזור ניהול הקטגוריות =================
+  .category-section {
+    background: #fff5f8;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px dashed #e91e63;
+    margin-bottom: 30px;
+
+    h3 {
+      margin-top: 0;
+      color: #e91e63;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .category-input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+
+      input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 1rem;
+
+        &:focus {
+          outline: none;
+          border-color: #e91e63;
+        }
+      }
+
+      .btn-add-category {
+        background: #e91e63;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #c2185b;
+        }
+      }
+    }
+
+    // תת-אזור: טבלת רשימת הקטגוריות הקיימות (עריכה / מחיקה)
+    .categories-management-list {
+      margin-top: 15px;
+      border-top: 1px solid #f2cfda;
+      padding-top: 12px;
+
+      h4 {
+        margin: 0 0 10px 0;
+        font-size: 0.9rem;
+        color: #555;
+      }
+
+      .categories-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 4px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+        tr {
+          border-bottom: 1px solid #f9f9f9;
+          
+          &:last-child {
+            border-bottom: none;
+          }
+        }
+
+        td {
+          padding: 8px 12px;
+          vertical-align: middle;
+        }
+
+        .category-display-name {
+          font-size: 0.95rem;
+          color: #222;
+        }
+
+        .table-edit-input {
+          width: 100%;
+          padding: 5px 8px;
+          border: 1px solid #e91e63;
+          border-radius: 4px;
+          font-size: 0.9rem;
+          outline: none;
+          box-sizing: border-box;
+        }
+
+        .actions-cell {
+          text-align: left;
+          display: flex;
+          justify-content: flex-end;
+          gap: 6px;
+
+          button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background 0.2s, transform 0.1s;
+
+            &:hover {
+              background: #f0f0f0;
+              transform: scale(1.1);
+            }
+          }
+          
+          .btn-save:hover { background: #e8f5e9; }
+          .btn-cancel:hover { background: #ffebee; }
+          .btn-delete:hover { background: #fbe9e7; }
+        }
+
+        .empty-msg {
+          text-align: center;
+          color: #999;
+          font-size: 0.85rem;
+          padding: 15px;
+        }
+      }
+    }
+  }
+
+  // ================= חלק ב': עיצוב אזור הוספת המוצר =================
+  .product-section {
+    h3 {
+      color: #111;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+
+    .product-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      // סידור שדות זה לצד זה (עבור מחיר וכמות)
+      .form-row {
+        display: flex;
+        gap: 15px;
+        
+        .form-control {
+          flex: 1;
+        }
+      }
+
+      .form-control {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        label {
+          font-weight: bold;
+          color: #333;
+          font-size: 0.9rem;
+        }
+
+        input, textarea, .select-category {
+          width: 100%;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          font-size: 1rem;
+          box-sizing: border-box;
+          background-color: #fff;
+
+          &:focus {
+            outline: none;
+            border-color: #111;
+          }
+        }
+
+        textarea {
+          font-family: inherit;
+          resize: none;
+        }
+
+        .select-category {
+          cursor: pointer;
+        }
+      }
+
+      .btn-submit-product {
+        background: #111;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.2s;
+
+        &:hover:not([disabled]) {
+          background: #333;
+        }
+
+        &:disabled {
+          background: #ccc;
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+}

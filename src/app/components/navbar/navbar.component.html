@@ -1,0 +1,28 @@
+<nav class="navbar">
+    <div class="logo" routerLink="/">SEPHORA STYLE</div>
+    
+    <div class="menu-links">
+        <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">דף הבית</a>
+        
+        <a routerLink="/products" routerLinkActive="active-link">מוצרים</a>
+        <a routerLink="/shopping-bag" routerLinkActive="active-link">סל קניות</a>
+        
+        @if(currentUser?.username === 'sara'){
+            <a routerLink="/manager" class="admin-link" routerLinkActive="active-link">ניהול חנות</a>
+        }
+    </div>
+    
+    <div class="user-actions">
+        @if(currentUser){
+            <span class="user-name" routerLink="/products">
+                שלום, {{ currentUser.firstName || currentUser.username }}
+            </span>
+            
+            <button class="logout-btn" (click)="onLogout()">התנתק</button>
+        }
+        @else {
+            <a routerLink="/login" routerLinkActive="active-link">כניסה</a>
+            <a routerLink="/sign-up" routerLinkActive="active-link">הרשמה</a>
+        }
+    </div>
+</nav>

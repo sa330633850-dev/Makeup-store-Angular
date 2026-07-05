@@ -1,0 +1,18 @@
+<div class="sub-category-container" direction="rtl">
+  <h1 class="page-title">{{ categoryTitle }}</h1>
+  <p class="page-subtitle">בחרי את הקטגוריה שמעניינת אותך:</p>
+
+  <div class="sub-grid">
+   @for (sub of subCategories; track sub.id) {
+    <div class="sub-card" [routerLink]="['/products', sub.categoryId]">
+      <div class="img-wrapper">
+        <img [src]="sub.img" [alt]="sub.name">
+      </div>
+      <h3>{{ sub.name }}</h3>
+    </div>
+  }
+    @empty {
+      <p class="no-data">טוען נתונים...</p>
+    }
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="home-container" direction="rtl">
+  
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>SEPHORA STYLE</h1>
+      <p>גלי את טרנדים המובילים בעולם הביוטי והאיפור</p>
+      <button class="btn-shop-now" routerLink="/products">לכל המוצרים</button>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <h2 class="section-title">הקטגוריות שלנו</h2>
+    <div class="categories-grid">
+      
+      @for (cat of categoriesList; track $index; let i = $index) {
+        <div class="category-card" [routerLink]="['/products']" [queryParams]="{ categoryId: cat.categoryId }">
+          <img [src]="defaultImages[i] || defaultImages[3]" [alt]="cat.categoryName">
+          <div class="category-name">{{ cat.categoryName }}</div>
+        </div>
+      } @empty {
+        <p style="text-align: center; grid-column: 1/-1; color: #888;">טוען קטגוריות מ-SQL Server...</p>
+      }
+
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="feature-item">
+      <div class="feature-icon">🚚</div>
+      <h3>משלוח חינם</h3>
+      <p>בקנייה מעל ₪199 משלוח מהיר עד הבית</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">✨</div>
+      <h3>100% מקורי</h3>
+      <p>כל המותגים המובילים ישירות מהיבואן הרשמי</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">💄</div>
+      <h3>ייעוץ ביוטי</h3>
+      <p>שירות לקוחות זמין להתאמת גוונים אישית</p>
+    </div>
+  </section>
+
+</div>

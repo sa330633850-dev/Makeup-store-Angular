@@ -1,0 +1,92 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <h2>✨ אזור מנהל מערכת ✨</h2>
+    <p class="admin-subtitle">ניהול קולקציית SEPHORA STYLE</p>
+  </header>
+
+  <section class="category-section">
+    <h3>🛠️ צעד 1: ניהול קטגוריות ב-SQL</h3>
+    
+    <div class="category-input-group">
+      <input type="text" [(ngModel)]="newCategoryName" placeholder="קטגוריה חדשה (בשמים, לקים...)">
+      <button type="button" class="btn-add-category" (click)="onSubmitCategory()">הוסף</button>
+    </div>
+
+    <div class="categories-management-list">
+      <h4>קטגוריות קיימות במערכת:</h4>
+      <table class="categories-table">
+        @for (cat of categoriesList; track cat.categoryId) {
+          <tr>
+            <td>
+              @if (editingCategoryId === cat.categoryId) {
+                <input type="text" [(ngModel)]="editingCategoryName" class="table-edit-input">
+              } 
+              @else {
+                <span class="category-display-name">{{ cat.categoryName }}</span>
+              }
+            </td>
+            <td class="actions-cell">
+              @if (editingCategoryId === cat.categoryId) {
+                <button type="button" class="btn-save" (click)="onSaveCategory(cat.categoryId)">💾</button>
+                <button type="button" class="btn-cancel" (click)="cancelEditCategory()">❌</button>
+              } @else {
+                <button type="button" class="btn-edit" (click)="startEditCategory(cat)">✏️</button>
+                <button type="button" class="btn-delete" (click)="onDeleteCategory(cat.categoryId, cat.categoryName)">🗑️</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="2" class="empty-msg">אין קטגוריות ב-Database</td></tr>
+        }
+      </table>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <h3>🛍️ צעד 2: הוספת מוצר לחנות</h3>
+    
+    <form (ngSubmit)="onSubmitProduct()" #prodForm="ngForm" class="product-form">
+      
+      <div class="form-control">
+        <label for="productName">שם המוצר:</label>
+        <input type="text" id="productName" [(ngModel)]="newProduct.productName" name="ProductName" required placeholder="לדוגמה: שפתון עמיד">
+      </div>
+
+      <div class="form-row">
+        <div class="form-control">
+          <label for="price">מחיר (₪):</label>
+          <input type="number" id="price" [(ngModel)]="newProduct.price" name="Price" required placeholder="0.00">
+        </div>
+        <div class="form-control">
+          <label for="stockQuantity">כמות במלאי:</label>
+          <input type="number" id="stockQuantity" [(ngModel)]="newProduct.stockQuantity" name="StockQuantity" required placeholder="10">
+        </div>
+      </div>
+
+      <div class="form-control">
+        <label for="imageSrc">קישור לתמונה (URL):</label>
+        <input type="text" id="imageSrc" [(ngModel)]="newProduct.imageSrc" name="ImageSrc" required placeholder="https://...">
+      </div>
+
+      <div class="form-control">
+        <label for="categoryId">בחרי קטגוריה:</label>
+        <select id="categoryId" [(ngModel)]="newProduct.categoryId" name="CategoryId" required class="select-category">
+          <option [ngValue]="null" disabled selected>-- בחרי קטגוריה מהרשימה --</option>
+          @for (cat of categoriesList; track cat.categoryId) {
+            <option [value]="cat.categoryId">{{ cat.categoryName }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-control">
+        <label for="description">תיאור המוצר:</label>
+        <textarea id="description" [(ngModel)]="newProduct.description" name="Description" rows="3" placeholder="ספרי על המוצר..."></textarea>
+      </div>
+
+      <button type="submit" [disabled]="!prodForm.form.valid" class="btn-submit-product">
+        אישור והוספה לחנות 🚀
+      </button>
+
+    </form>
+  </section>
+</div>

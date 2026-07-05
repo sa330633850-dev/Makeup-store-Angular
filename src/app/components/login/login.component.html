@@ -1,0 +1,30 @@
+<div class="login-container">
+    <div class="login-card">
+        <h2>כניסה לחשבון</h2>
+        <p class="subtitle">התחברי כדי לנהל את סל הקניות שלך</p>
+
+        @if (errorMessage) {
+        <div class="error-banner">{{ errorMessage }}</div>
+        }
+
+        <form (ngSubmit)="onLogin()">
+            <div class="form-group">
+                <label for="username">שם משתמש</label>
+                <input type="text" id="username" name="username" [(ngModel)]="loginData.Username"
+                    placeholder="הזיני שם משתמש" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">סיסמה</label>
+                <input type="password" id="password" name="password" [(ngModel)]="loginData.Password"
+                    placeholder="הזיני סיסמה" required>
+            </div>
+
+            <button type="submit" class="btn-submit">התחברי</button>
+        </form>
+        
+        <div class="login-footer">
+            עוד לא רשומה? <a routerLink="/register">צרי חשבון חדש</a>
+        </div>
+    </div>
+</div>

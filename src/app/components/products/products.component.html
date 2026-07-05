@@ -1,0 +1,79 @@
+<div class="products-container" direction="rtl">
+  
+  @if (isLoading) {
+    <div class="loading-spinner-container">
+      <div class="loading-text">טוען מוצרים מפנקים מהחנות... ✨</div>
+    </div>
+  } 
+  @else {
+    <div class="products-grid">
+      
+      @for (prod of productsList; track $index) {
+        <div class="product-card-wrapper">
+          
+          <app-product [product]="prod" (onAddToCart)="handleAddToCart(prod)"></app-product>
+          
+          @if (isAdmin) {
+            <div class="admin-actions-bar">
+              <button type="button" class="btn-admin-edit" (click)="openEditModal(prod)">✏️ ערוך מוצר</button>
+              <button type="button" class="btn-admin-delete" (click)="onDeleteProduct(prod.ProductId, prod.ProductName)">🗑️ מחק</button>
+            </div>
+          }
+
+        </div>
+      } 
+      @empty {
+        <p class="no-products">לא נמצאו מוצרים בקטגוריה זו 💄</p>
+      }
+
+    </div>
+  }
+
+  @if (isEditModalOpen) {
+    <div class="modal-overlay">
+      <div class="modal-content">
+        <h3>📝 עריכת מוצר: {{ productToEdit.ProductName }}</h3>
+        
+        <form (ngSubmit)="onSaveProductUpdated()" #editForm="ngForm">
+          
+          <div class="form-group">
+            <label for="editName">שם המוצר:</label>
+            <input type="text" id="editName" [(ngModel)]="productToEdit.ProductName" name="prodName" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editPrice">מחיר (₪):</label>
+              <input type="number" id="editPrice" [(ngModel)]="productToEdit.price" name="prodPrice" required>
+            </div>
+            <div class="form-group">
+              <label for="editStock">מלאי במחסן:</label>
+              <input type="number" id="editStock" [(ngModel)]="productToEdit.stockQuantity" name="prodStock" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="editImg">קישור לתמונה (URL):</label>
+            <input type="text" id="editImg" [(ngModel)]="productToEdit.imageSrc" name="prodImg" required>
+          </div>
+
+          <div class="form-group">
+            <label for="editDesc">תיאור המוצר:</label>
+            <textarea id="editDesc" [(ngModel)]="productToEdit.description" name="prodDesc" rows="3"></textarea>
+          </div>
+
+          <div class="modal-buttons">
+            <button type="submit" [disabled]="!editForm.form.valid" class="btn-save-changes">
+              שמור שינויים 💾
+            </button>
+            <button type="button" class="btn-close-modal" (click)="closeEditModal()">
+              ביטול ❌
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  }
+
+</div>
