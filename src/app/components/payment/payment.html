@@ -1,0 +1,31 @@
+<div class="payment-form-wrapper" direction="rtl">
+  <h2>קופה מאובטחת 💳</h2>
+  <p class="checkout-subtitle">נא למלא את פרטי האשראי למשלוח (סימולציית תשלום)</p>
+
+  <form (submit)="handlePaymentSubmit($event)" class="checkout-form">
+    
+    <div class="form-group">
+      <label for="cardName">שם בעל הכרטיס:</label>
+      <input type="text" id="cardName" placeholder="ישראל ישראלי" required>
+    </div>
+
+    <div class="form-group">
+      <label for="cardNumber">מספר כרטיס אשראי:</label>
+      <input type="text" id="cardNumber" placeholder="4580 0000 0000 0000" maxlength="16" required>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="expiry">תוקף:</label>
+        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="cvv">CVV (3 ספרות):</label>
+        <input type="text" id="cvv" placeholder="123" maxlength="3" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-pay-now">בצע תשלום מאובטח 🔒</button>
+  </form>
+</div>

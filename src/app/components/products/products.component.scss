@@ -21,13 +21,6 @@
     }
   }
 
-  // הקסם שמסדר את כרטיסי הבן אוטומטית לפי גודל המסך!
-  .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 30px; 
-  }
-
   .loading, .no-products {
     text-align: center;
     font-size: 1.2rem;
@@ -35,45 +28,61 @@
     padding: 50px 0;
   }
 }
+
+/* 🌟 המיכל הראשי של המוצרים - כעת מחוץ לבלוקים מקוננים באופן שישפיע על ה-HTML שלך */
+.products-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;        /* מאפשר למוצרים לעמוד אחד ליד השני ולרדת שורה */
+  gap: 24px !important;              /* רווח יפה בין הכרטיסיות */
+  justify-content: center !important; /* ממקם את המוצרים במרכז המסך */
+  padding: 20px;
+  width: 100%;            
+  box-sizing: border-box;
+}
+
+/* 🌟 כרטיסיית מוצר בודד - קובעת רוחב קבוע כדי שלא יימתחו */
+.product-card-wrapper {
+  width: 250px !important;           /* מונע מהכרטיסייה להימתח לכל רוחב המסך */
+  display: flex;
+  flex-direction: column; /* מסדר את התוכן של הכרטיסייה מלמעלה למטה */
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+}
+
 .products-container {
   padding: 20px;
 }
 
-.product-card-wrapper {
-  background: white;
-  border: 1px solid #eee;
-  border-radius: 8px;
-  overflow: hidden;
+// סרגל כפתורי מנהל מתחת למוצר
+.admin-actions-bar {
   display: flex;
-  flex-direction: column;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border-top: 1px solid #eee;
+  background: #fdfdfd;
+  margin-top: auto; /* דוחף את כפתורי המנהל תמיד לתחתית הכרטיסייה */
 
-  // סרגל כפתורי מנהל מתחת למוצר
-  .admin-actions-bar {
-    display: flex;
-    border-top: 1px solid #eee;
-    background: #fdfdfd;
+  button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
 
-    button {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      background: none;
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background 0.2s;
+    &.btn-admin-edit {
+      color: #333;
+      border-left: 1px solid #eee;
+      &:hover { background: #f0f4c3; } // ירקרק עדין לעריכה
+    }
 
-      &.btn-admin-edit {
-        color: #333;
-        border-left: 1px solid #eee;
-        &:hover { background: #f0f4c3; } // ירקרק עדין לעריכה
-      }
-
-      &.btn-admin-delete {
-        color: #e53935;
-        &:hover { background: #ffebee; } // אדמדם למחיקה
-      }
+    &.btn-admin-delete {
+      color: #e53935;
+      &:hover { background: #ffebee; } // אדמדם למחיקה
     }
   }
 }

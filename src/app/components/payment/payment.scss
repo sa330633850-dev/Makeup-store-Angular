@@ -1,0 +1,74 @@
+.payment-form-wrapper {
+  max-width: 100%;
+  margin: 10px auto;
+  text-align: right;
+
+  h2 {
+    margin-bottom: 5px;
+    color: #111;
+    font-size: 22px;
+  }
+
+  .checkout-subtitle {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      label {
+        font-size: 14px;
+        font-weight: 600;
+        color: #333;
+      }
+
+      input {
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s;
+
+        &:focus {
+          border-color: #e91e63; /* צבע ורוד מייקאפ */
+        }
+      }
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      
+      .form-group {
+        flex: 1;
+      }
+    }
+
+    .btn-pay-now {
+      background-color: #000000;
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 10px;
+
+      &:hover {
+        background-color: #222222;
+      }
+    }
+  }
+}

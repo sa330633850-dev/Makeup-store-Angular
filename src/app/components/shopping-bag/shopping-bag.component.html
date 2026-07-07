@@ -1,1 +1,73 @@
-<p>shopping-bag works!</p>
+<div class="cart-page-container" direction="rtl">
+
+  @if (!isCheckoutMode) {
+    
+    <h2>סל הקניות שלך 🛒</h2>
+
+    <div class="cart-items-list">
+      @for (item of cartList(); track item.product.productId) {
+        <div class="cart-item-card">
+          
+          <div class="cart-item-img-container">
+            <img [src]="item.product.imageSrc || 'assets/images/default.jpg'" [alt]="item.product.productName" class="cart-item-img">
+          </div>
+          
+          <div class="cart-item-details">
+            <div class="item-header">
+              <h3>{{ item.product.productName }}</h3>
+              
+              <div class="quantity-control">
+                <button type="button" class="btn-quantity" (click)="decreaseQuantity(item.product.productId)">-</button>
+                <span class="quantity-value">כמות: {{ item.quantity }}</span>
+                <button type="button" 
+                        class="btn-quantity" 
+                        (click)="increaseQuantity(item.product)"
+                        [disabled]="item.quantity >= item.product.stockQuantity">+</button>
+              </div>
+            </div>
+            
+            <p class="item-description" *ngIf="item.product.description">{{ item.product.description }}</p>
+            <p class="item-price">מחיר יחידה: ₪{{ item.product.price }}</p>
+          </div>
+
+        </div>
+      } @empty {
+        <div class="empty-cart-state">
+          <div class="empty-icon">🛍️</div>
+          <p>הסל שלך עדיין ריק...</p>
+          <p class="sub-text">זה הזמן המושלם לחזור לחנות ולבחור מוצרים חדשים!</p>
+        </div>
+      }
+    </div>
+
+    @if (cartList() && cartList().length > 0) {
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>סה"כ סוגי מוצרים:</span>
+          <strong>{{ cartList().length }}</strong>
+        </div>
+        <div class="summary-row">
+          <span>סה"כ פריטים בסל:</span>
+          <strong>{{ getTotalItemsCount() }}</strong>
+        </div>
+        <div class="summary-row total-price-row">
+          <span>לתשלום:</span>
+          <span class="total-price">₪{{ getTotalPrice() }}</span>
+        </div>
+        <button class="btn-checkout" (click)="goToCheckout()">המשך לתשלום המאובטח 🔒</button>
+      </div>
+    }
+
+  } @else {
+    <div class="checkout-page-wrapper" style="max-width: 500px; margin: 0 auto; padding: 20px;">
+      
+      <app-payment></app-payment>
+      
+      <button type="button" class="btn-back-to-cart" (click)="isCheckoutMode = false" style="margin-top: 20px; width: 100%; padding: 12px; background: transparent; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; color: #555;">
+        ↩️ חזרה לסל הקניות
+      </button>
+
+    </div>
+  }
+
+</div>

@@ -7,7 +7,7 @@ import { BehaviorSubject, Observable, tap } from 'rxjs';
   providedIn: 'root'
 })
 export class UsersService {
-  private apiUrl = 'https://localhost:7148/api/Users'
+  private apiUrl = 'http://localhost:5000/api/Users'
   private currentUserSubject = new BehaviorSubject<Users | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
 

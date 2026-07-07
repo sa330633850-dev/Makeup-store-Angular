@@ -4,12 +4,13 @@ import { CommonModule } from '@angular/common';
 import { ProductComponent } from '../product/product.component';
 import { ActivatedRoute } from '@angular/router';
 import { Products } from '../../classes/products';
-import { FormsModule } from '@angular/forms'; // הוספת ייבוא עבור הטומיס
+import { FormsModule } from '@angular/forms'; 
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-products',
   standalone: true,
-  imports: [CommonModule, ProductComponent, FormsModule], // ודאי ש-FormsModule כאן
+  imports: [CommonModule, ProductComponent, FormsModule], 
   templateUrl: './products.component.html',
   styleUrl: './products.component.scss'
 })
@@ -26,7 +27,8 @@ export class ProductsComponent implements OnInit {
 
   constructor(
     private productsService: ProductsService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private cartService: CartService
   ) { }
 
   ngOnInit(): void {
@@ -102,7 +104,9 @@ export class ProductsComponent implements OnInit {
     });
   }
 
-  handleAddToCart(product: Products): void {
-    console.log('המוצר התווסף:', product);
-  }
+handleAddToCart(product: Products): void {
+  console.log('המוצר התווסף:', product);
+  
+  this.cartService.addToCart(product);
+}
 }

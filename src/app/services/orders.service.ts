@@ -7,7 +7,7 @@ import { Orders } from '../classes/orders';
   providedIn: 'root'
 })
 export class OrdersService {
-  private apiUrl = 'https://localhost:7148/api/Orders'
+  private apiUrl = 'http://localhost:5000/api/Orders'
 
   constructor(private http: HttpClient) { }
   getAllOrders(): Observable<Orders[]> {

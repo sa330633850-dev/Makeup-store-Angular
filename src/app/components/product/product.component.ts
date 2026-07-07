@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, input, output } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Products } from '../../classes/products';
+import { CartService } from '../../services/cart';
 
 @Component({
   selector: 'app-product',
@@ -11,11 +12,14 @@ import { Products } from '../../classes/products';
 })
 export class ProductComponent {
   
+  // קבלת המוצר כ-Input Signal חובה
   product = input.required<Products>();
   
-  addToCartEvent = output<Products>();
+  // הזרקת ה-Service המשותף של סל הקניות
+  constructor(private cartService: CartService) {}
 
   onAddToCart(): void {
-    this.addToCartEvent.emit(this.product());
+    // הוספה ישירה של המוצר לסל דרך השירות המשותף
+    this.cartService.addToCart(this.product());
   }
 }

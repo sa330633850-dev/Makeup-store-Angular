@@ -7,7 +7,7 @@ import { Products } from '../classes/products';
   providedIn: 'root'
 })
 export class ProductsService {
-  private apiUrl = 'https://localhost:7148/api/Products'
+  private apiUrl = 'http://localhost:5000/api/Products'
 
   constructor(private http: HttpClient) { }
 

@@ -6,7 +6,6 @@
 
   <section class="category-section">
     <h3>🛠️ צעד 1: ניהול קטגוריות ב-SQL</h3>
-    
     <div class="category-input-group">
       <input type="text" [(ngModel)]="newCategoryName" placeholder="קטגוריה חדשה (בשמים, לקים...)">
       <button type="button" class="btn-add-category" (click)="onSubmitCategory()">הוסף</button>
@@ -20,8 +19,7 @@
             <td>
               @if (editingCategoryId === cat.categoryId) {
                 <input type="text" [(ngModel)]="editingCategoryName" class="table-edit-input">
-              } 
-              @else {
+              } @else {
                 <span class="category-display-name">{{ cat.categoryName }}</span>
               }
             </td>
@@ -43,7 +41,7 @@
   </section>
 
   <section class="product-section">
-    <h3>🛍️ צעד 2: הוספת מוצר לחנות</h3>
+    <h3>🛍️ צעד 2: {{ isEditingProduct ? 'עדכון ועריכת מוצר' : 'הוספת מוצר לחנות' }}</h3>
     
     <form (ngSubmit)="onSubmitProduct()" #prodForm="ngForm" class="product-form">
       
@@ -83,10 +81,52 @@
         <textarea id="description" [(ngModel)]="newProduct.description" name="Description" rows="3" placeholder="ספרי על המוצר..."></textarea>
       </div>
 
-      <button type="submit" [disabled]="!prodForm.form.valid" class="btn-submit-product">
-        אישור והוספה לחנות 🚀
-      </button>
+      <div class="form-actions-buttons">
+        <button type="submit" [disabled]="!prodForm.form.valid" class="btn-submit-product">
+          {{ isEditingProduct ? 'שמור שינויים במוצר 💾' : 'אישור והוספה לחנות 🚀' }}
+        </button>
+        
+        @if (isEditingProduct) {
+          <button type="button" class="btn-cancel-product-edit" (click)="cancelProductEdit()">
+            ביטול עריכה ❌
+          </button>
+        }
+      </div>
 
     </form>
+  </section>
+
+  <section class="products-list-section" style="margin-top: 40px;">
+    <h3>📋 רשימת מוצרים קיימים לניהול ועריכה</h3>
+    <table class="categories-table">
+      <thead>
+        <tr style="background-color: #f5f5f5; font-weight: bold;">
+          <th style="padding: 10px; text-align: right;">תמונה</th>
+          <th style="padding: 10px; text-align: right;">שם המוצר</th>
+          <th style="padding: 10px; text-align: right;">מחיר</th>
+          <th style="padding: 10px; text-align: right;">מלאי</th>
+          <th style="padding: 10px; text-align: right;">פעולות</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (prod of productsList; track prod.productId) {
+          <tr [style.background-color]="editingProductId === prod.productId ? '#fff3f8' : 'transparent'">
+            <td style="padding: 10px;">
+<img [src]="prod.imageSrc?.startsWith('http') ? prod.imageSrc : '/' + prod.imageSrc" 
+     style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">            </td>
+            <td style="padding: 10px;">{{ prod.productName }}</td>
+            <td style="padding: 10px;">₪{{ prod.price }}</td>
+            <td style="padding: 10px;">{{ prod.stockQuantity }} יח'</td>
+           <td class="actions-cell" style="padding: 10px; display: flex; gap: 8px;">
+  <button type="button" class="btn-edit" (click)="startEditProduct(prod)">✏️</button>
+  
+  <button type="button" class="btn-delete" (click)="onDeleteProduct(prod.productId, prod.productName)">🗑️</button>
+</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="empty-msg" style="padding: 20px; text-align: center;">אין מוצרים במערכת</td></tr>
+        }
+      </tbody>
+    </table>
   </section>
 </div>

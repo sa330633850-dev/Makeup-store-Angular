@@ -7,7 +7,7 @@ import { Categories } from '../classes/categories';
   providedIn: 'root'
 })
 export class CategoriesService {
-  private apiUrl = 'https://localhost:7148/api/Category'
+  private apiUrl = 'http://localhost:5000/api/Category'
 
   constructor(private http: HttpClient) { }
 

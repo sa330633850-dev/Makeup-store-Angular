@@ -16,7 +16,7 @@
           @if (isAdmin) {
             <div class="admin-actions-bar">
               <button type="button" class="btn-admin-edit" (click)="openEditModal(prod)">✏️ ערוך מוצר</button>
-              <button type="button" class="btn-admin-delete" (click)="onDeleteProduct(prod.ProductId, prod.ProductName)">🗑️ מחק</button>
+              <button type="button" class="btn-admin-delete" (click)="onDeleteProduct(prod.productId, prod.productName)">🗑️ מחק</button>
             </div>
           }
 
@@ -32,13 +32,13 @@
   @if (isEditModalOpen) {
     <div class="modal-overlay">
       <div class="modal-content">
-        <h3>📝 עריכת מוצר: {{ productToEdit.ProductName }}</h3>
+        <h3>📝 עריכת מוצר: {{ productToEdit.productName }}</h3>
         
         <form (ngSubmit)="onSaveProductUpdated()" #editForm="ngForm">
           
           <div class="form-group">
             <label for="editName">שם המוצר:</label>
-            <input type="text" id="editName" [(ngModel)]="productToEdit.ProductName" name="prodName" required>
+            <input type="text" id="editName" [(ngModel)]="productToEdit.productName" name="prodName" required>
           </div>
 
           <div class="form-row">
